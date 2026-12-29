@@ -370,6 +370,44 @@
       "volume": {
         "name": "Volume"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "Fan speed",
+            "state": {
+              "quiet": "Quiet",
+              "standard": "Standard",
+              "medium_gear": "Medium Gear",
+              "strong": "Strong",
+              "medium": "Medium",
+              "mode_quiet": "ModeQuiet",
+              "mode_standard": "ModeStandard",
+              "mode_medium": "ModeMedium",
+              "mode_strong": "ModeStrong",
+              "ultra_strong": "Ultra Strong",
+              "off": "Off",
+              "energy_saving": "Energy Saving",
+              "powerful": "Powerful",
+              "slient": "Silent",
+              "turbo": "Turbo",
+              "0": "Quiet",
+              "1": "Energy Saving",
+              "2": "Standard",
+              "3": "Powerful",
+              "close": "Close",
+              "one": "One",
+              "two": "Two",
+              "three": "Three",
+              "forth": "Forth",
+              "silent": "Silent",
+              "basic": "Basic",
+              "full_speed": "Full Speed"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

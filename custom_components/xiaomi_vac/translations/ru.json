@@ -316,6 +316,44 @@
       "volume": {
         "name": "Громкость"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "Скорость вентилятора",
+            "state": {
+              "quiet": "Тихий",
+              "standard": "Стандартный",
+              "medium_gear": "Средний",
+              "strong": "Мощный",
+              "medium": "Средний",
+              "mode_quiet": "Тихий",
+              "mode_standard": "Стандартный",
+              "mode_medium": "Средний",
+              "mode_strong": "Мощный",
+              "ultra_strong": "Ультра мощный",
+              "off": "Выкл",
+              "energy_saving": "Экономия энергии",
+              "powerful": "Мощный",
+              "slient": "Тихий",
+              "turbo": "Турбо",
+              "0": "Тихий",
+              "1": "Экономия энергии",
+              "2": "Стандартный",
+              "3": "Мощный",
+              "close": "Закрыть",
+              "one": "Один",
+              "two": "Два",
+              "three": "Три",
+              "forth": "Четыре",
+              "silent": "Тихий",
+              "basic": "Базовый",
+              "full_speed": "Максимальная скорость"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

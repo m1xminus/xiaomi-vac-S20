@@ -316,6 +316,44 @@
       "volume": {
         "name": "Volume"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "Ventilatorsnelheid",
+            "state": {
+              "quiet": "Stil",
+              "standard": "Standaard",
+              "medium_gear": "Gemiddeld",
+              "strong": "Sterk",
+              "medium": "Gemiddeld",
+              "mode_quiet": "Stil",
+              "mode_standard": "Standaard",
+              "mode_medium": "Gemiddeld",
+              "mode_strong": "Sterk",
+              "ultra_strong": "Ultra sterk",
+              "off": "Uit",
+              "energy_saving": "Energiebesparing",
+              "powerful": "Krachtig",
+              "slient": "Stil",
+              "turbo": "Turbo",
+              "0": "Stil",
+              "1": "Energiebesparing",
+              "2": "Standaard",
+              "3": "Krachtig",
+              "close": "Sluiten",
+              "one": "Één",
+              "two": "Twee",
+              "three": "Drie",
+              "forth": "Vier",
+              "silent": "Stil",
+              "basic": "Basis",
+              "full_speed": "Volledige snelheid"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

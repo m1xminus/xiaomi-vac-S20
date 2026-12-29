@@ -370,6 +370,44 @@
       "volume": {
         "name": "Jačina zvuka"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "Brzina ventilatora",
+            "state": {
+              "quiet": "Tiho",
+              "standard": "Standardno",
+              "medium_gear": "Srednji nivo",
+              "strong": "Snažno",
+              "medium": "Srednje",
+              "mode_quiet": "Tihi režim",
+              "mode_standard": "Standardni režim",
+              "mode_medium": "Srednji režim",
+              "mode_strong": "Snažni režim",
+              "ultra_strong": "Ultrasnažno",
+              "off": "Isključeno",
+              "energy_saving": "Ušteda energije",
+              "powerful": "Moćno",
+              "slient": "Tiho",
+              "turbo": "Turbo",
+              "0": "Tiho",
+              "1": "Ušteda energije",
+              "2": "Standardno",
+              "3": "Moćno",
+              "close": "Zatvoreno",
+              "one": "Nivo jedan",
+              "two": "Nivo dva",
+              "three": "Nivo tri",
+              "forth": "Nivo četiri",
+              "silent": "Tiho",
+              "basic": "Osnovno",
+              "full_speed": "Maksimalna brzina"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

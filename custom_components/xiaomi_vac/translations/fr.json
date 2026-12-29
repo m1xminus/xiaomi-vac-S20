@@ -316,6 +316,44 @@
       "volume": {
         "name": "Volume"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "Vitesse du ventilateur",
+            "state": {
+              "quiet": "Silencieux",
+              "standard": "Standard",
+              "medium_gear": "Vitesse moyenne",
+              "strong": "Puissant",
+              "medium": "Moyen",
+              "mode_quiet": "Silencieux",
+              "mode_standard": "Standard",
+              "mode_medium": "Moyen",
+              "mode_strong": "Puissant",
+              "ultra_strong": "Ultra-puissant",
+              "off": "Arrêt",
+              "energy_saving": "Économie d'énergie",
+              "powerful": "Puissant",
+              "slient": "Silencieux",
+              "turbo": "Turbo",
+              "0": "Silencieux",
+              "1": "Économie d'énergie",
+              "2": "Standard",
+              "3": "Puissant",
+              "close": "Fermer",
+              "one": "Un",
+              "two": "Deux",
+              "three": "Trois",
+              "forth": "Quatre",
+              "silent": "Silencieux",
+              "basic": "Basique",
+              "full_speed": "Vitesse maximale"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

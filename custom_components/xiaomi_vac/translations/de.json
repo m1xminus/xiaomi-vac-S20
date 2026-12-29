@@ -316,6 +316,44 @@
       "volume": {
         "name": "Lautstärke"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "Lüftergeschwindigkeit",
+            "state": {
+              "quiet": "Leise",
+              "standard": "Standard",
+              "medium_gear": "Mittelstufe",
+              "strong": "Stark",
+              "medium": "Mittel",
+              "mode_quiet": "Leise",
+              "mode_standard": "Standard",
+              "mode_medium": "Mittel",
+              "mode_strong": "Stark",
+              "ultra_strong": "Ultra-Stark",
+              "off": "Aus",
+              "energy_saving": "Energiesparmodus",
+              "powerful": "Kraftvoll",
+              "slient": "Leise",
+              "turbo": "Turbo",
+              "0": "Leise",
+              "1": "Energiesparmodus",
+              "2": "Standard",
+              "3": "Kraftvoll",
+              "close": "Aus",
+              "one": "Eins",
+              "two": "Zwei",
+              "three": "Drei",
+              "forth": "Vier",
+              "silent": "Leise",
+              "basic": "Basis",
+              "full_speed": "Vollständige Geschwindigkeit"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

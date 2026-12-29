@@ -316,6 +316,44 @@
       "volume": {
         "name": "Głośność"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "Prędkość wentylatora",
+            "state": {
+              "quiet": "Cichy",
+              "standard": "Standardowy",
+              "medium_gear": "Średni",
+              "strong": "Mocny",
+              "medium": "Średni",
+              "mode_quiet": "Cichy",
+              "mode_standard": "Standardowy",
+              "mode_medium": "Średni",
+              "mode_strong": "Mocny",
+              "ultra_strong": "Ultra mocny",
+              "off": "Wyłączony",
+              "energy_saving": "Oszczędzanie energii",
+              "powerful": "Potężny",
+              "slient": "Cichy",
+              "turbo": "Turbo",
+              "0": "Cichy",
+              "1": "Oszczędzanie energii",
+              "2": "Standardowy",
+              "3": "Potężny",
+              "close": "Zamknij",
+              "one": "Jeden",
+              "two": "Dwa",
+              "three": "Trzy",
+              "forth": "Cztery",
+              "silent": "Cichy",
+              "basic": "Podstawowy",
+              "full_speed": "Pełna prędkość"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

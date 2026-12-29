@@ -316,6 +316,44 @@
       "volume": {
         "name": "音量"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "风速",
+            "state": {
+              "quiet": "安静",
+              "standard": "标准",
+              "medium_gear": "中档",
+              "strong": "强劲",
+              "medium": "中等",
+              "mode_quiet": "安静",
+              "mode_standard": "标准",
+              "mode_medium": "中等",
+              "mode_strong": "强劲",
+              "ultra_strong": "超强",
+              "off": "关闭",
+              "energy_saving": "节能",
+              "powerful": "强力",
+              "slient": "安静",
+              "turbo": "涡轮",
+              "0": "安静",
+              "1": "节能",
+              "2": "标准",
+              "3": "强力",
+              "close": "关闭",
+              "one": "一级",
+              "two": "二级",
+              "three": "三级",
+              "forth": "四级",
+              "silent": "安静",
+              "basic": "基础",
+              "full_speed": "全速"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

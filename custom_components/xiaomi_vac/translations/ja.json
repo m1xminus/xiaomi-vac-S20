@@ -316,6 +316,44 @@
       "volume": {
         "name": "音量"
       }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "name": "ファン速度",
+            "state": {
+              "quiet": "静音",
+              "standard": "標準",
+              "medium_gear": "中速",
+              "strong": "強",
+              "medium": "中",
+              "mode_quiet": "静音",
+              "mode_standard": "標準",
+              "mode_medium": "中",
+              "mode_strong": "強",
+              "ultra_strong": "超強",
+              "off": "オフ",
+              "energy_saving": "省エネ",
+              "powerful": "パワフル",
+              "slient": "静音",
+              "turbo": "ターボ",
+              "0": "静音",
+              "1": "省エネ",
+              "2": "標準",
+              "3": "パワフル",
+              "close": "クローズ",
+              "one": "1つ",
+              "two": "2つ",
+              "three": "3つ",
+              "forth": "4つ",
+              "silent": "静音",
+              "basic": "基本",
+              "full_speed": "最高速"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

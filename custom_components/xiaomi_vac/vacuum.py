@@ -13,7 +13,7 @@ from homeassistant.components.vacuum import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback, SupportsResponse
@@ -105,6 +105,7 @@ async def async_setup_entry(
 class XiaomiVacuum(CoordinatorEntity[XiaomiVacuumCoordinator], StateVacuumEntity):
     _attr_has_entity_name = True
     _attr_name = None
+    _attr_translation_key = "vacuum"
 
     def __init__(self, coordinator: XiaomiVacuumCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
@@ -116,6 +117,12 @@ class XiaomiVacuum(CoordinatorEntity[XiaomiVacuumCoordinator], StateVacuumEntity
             support |= VacuumEntityFeature.RETURN_HOME
         if core.locate is not None or core.alarm is not None:
             support |= VacuumEntityFeature.LOCATE
+        self._fan_speeds: dict[str, int] = core.fan_speeds or {}
+        # Suction picked via vacuum.set_fan_speed; None until the user picks one.
+        self._picked_fan_speed: str | None = None
+        if self._fan_speeds:
+            support |= VacuumEntityFeature.FAN_SPEED
+            self._attr_fan_speed_list = list(self._fan_speeds)
         if entry.runtime_data.map is not None:
             # Room list comes from the cloud map, so no map = no area cleaning.
             support |= VacuumEntityFeature.CLEAN_AREA
@@ -136,6 +143,20 @@ class XiaomiVacuum(CoordinatorEntity[XiaomiVacuumCoordinator], StateVacuumEntity
     @property
     def extra_state_attributes(self) -> dict:
         return {"fault": self.coordinator.data.fault, "model": self._device.model}
+
+    @property
+    def fan_speed(self) -> str | None:
+        raw = self.coordinator.data.fan_speed_raw
+        return next((name for name, value in self._fan_speeds.items() if value == raw), None)
+
+    async def async_set_fan_speed(self, fan_speed: str, **kwargs) -> None:
+        if fan_speed not in self._fan_speeds:
+            raise ServiceValidationError(
+                f"Unknown fan speed {fan_speed!r}, expected one of {', '.join(self._fan_speeds)}"
+            )
+        await self.hass.async_add_executor_job(self._device.set_fan_speed, fan_speed)
+        self._picked_fan_speed = fan_speed
+        await self.coordinator.async_request_refresh()
 
     async def async_start(self) -> None:
         await self.hass.async_add_executor_job(self._device.start)
@@ -337,9 +358,19 @@ class XiaomiVacuum(CoordinatorEntity[XiaomiVacuumCoordinator], StateVacuumEntity
     async def async_clean_segments(self, segment_ids: list[str], **kwargs) -> None:
         """Handle vacuum.clean_area, using the same sequence as the card:
         mark the rooms as chosen (keeping their saved settings), wait for
-        that to commit, then start. If marking fails, nothing is started."""
+        that to commit, then start. If marking fails, nothing is started.
+
+        Rooms carry their own saved suction, which would override the one
+        picked in Home Assistant, so a picked speed is written to the rooms
+        being cleaned. Without a pick, their saved suction is kept."""
         rooms = [int(segment_id) for segment_id in segment_ids]
-        await self.async_apply_room_preferences([{"room_id": room} for room in rooms])
+        settings = {}
+        wind_power = self._fan_speeds.get(self._picked_fan_speed)
+        if wind_power in range(4):  # range of the room preference's wind_power
+            settings["wind_power"] = wind_power
+        await self.async_apply_room_preferences(
+            [{"room_id": room, **settings} for room in rooms]
+        )
         await asyncio.sleep(1)
         await self.async_clean_segment(rooms)
 

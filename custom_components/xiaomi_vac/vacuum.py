@@ -1,10 +1,12 @@
 """Vacuum entity for Xiaomi (ijai-family) vacuums."""
 from __future__ import annotations
 
+import asyncio
 import logging
 
 import voluptuous as vol
 from homeassistant.components.vacuum import (
+    Segment,
     StateVacuumEntity,
     VacuumActivity,
     VacuumEntityFeature,
@@ -114,6 +116,9 @@ class XiaomiVacuum(CoordinatorEntity[XiaomiVacuumCoordinator], StateVacuumEntity
             support |= VacuumEntityFeature.RETURN_HOME
         if core.locate is not None or core.alarm is not None:
             support |= VacuumEntityFeature.LOCATE
+        if entry.runtime_data.map is not None:
+            # Room list comes from the cloud map, so no map = no area cleaning.
+            support |= VacuumEntityFeature.CLEAN_AREA
         self._attr_supported_features = support
         base = entry.unique_id or entry.entry_id
         self._attr_unique_id = f"{base}_vacuum"
@@ -318,6 +323,25 @@ class XiaomiVacuum(CoordinatorEntity[XiaomiVacuumCoordinator], StateVacuumEntity
             raise HomeAssistantError(f"Room cleaning failed: {err}") from err
         await self.coordinator.async_request_refresh()
         await self._refresh_map_soon()
+
+    async def async_get_segments(self) -> list[Segment]:
+        """Rooms of the active map, for Home Assistant's area mapping."""
+        map_coord = self._entry.runtime_data.map
+        if map_coord is None or map_coord.data is None:
+            return []
+        return [
+            Segment(id=str(room["id"]), name=room.get("name") or f"Room {room['id']}")
+            for room in map_coord.data.attributes.get("rooms") or []
+        ]
+
+    async def async_clean_segments(self, segment_ids: list[str], **kwargs) -> None:
+        """Handle vacuum.clean_area, using the same sequence as the card:
+        mark the rooms as chosen (keeping their saved settings), wait for
+        that to commit, then start. If marking fails, nothing is started."""
+        rooms = [int(segment_id) for segment_id in segment_ids]
+        await self.async_apply_room_preferences([{"room_id": room} for room in rooms])
+        await asyncio.sleep(1)
+        await self.async_clean_segment(rooms)
 
     async def async_get_room_preferences(self, map_id: int | None = None) -> dict:
         """Read current per-room clean-mode/fan-power/water-level/enabled
